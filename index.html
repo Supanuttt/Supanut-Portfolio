@@ -147,7 +147,8 @@ p{margin:0}
 .ph{display:flex;align-items:baseline;gap:4mm;padding-bottom:4mm;margin-bottom:7mm;border-bottom:2px solid var(--ink)}
 .ph h2{font-size:22pt}
 .ph span{font:500 11pt "Space Grotesk",sans-serif;color:var(--mute)}
-.ph i{margin-left:auto;width:10mm;height:10mm;border-radius:50%;background:var(--c);flex:none}
+.ph i{margin-left:auto;width:14mm;height:14mm;border-radius:50%;background:var(--c);flex:none;display:grid;place-items:center;overflow:hidden;align-self:center}
+.ph i img{width:84%;height:84%;object-fit:contain;filter:brightness(0) invert(1)}
 .img{background:var(--soft) center/cover no-repeat;border:1px dashed #b9c0c8;display:grid;place-items:center;color:#8a939d;font-size:9pt;text-align:center}
 .img.ok{border:0}
 .img.ok span{display:none}
@@ -403,7 +404,7 @@ const D=DATA,P=D.profile,T=D.target;
 document.documentElement.style.setProperty('--c',T.color);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=(src,label,cls='')=>`<div class="img ${cls}" data-src="${esc(src)}"><span>ใส่รูป<br>${esc(label)}</span></div>`;
-const head=(th,en)=>`<div class="ph"><h2>${esc(th)}</h2><span>${esc(en)}</span><i></i></div>`;
+const head=(th,en)=>`<div class="ph"><h2>${esc(th)}</h2><span>${esc(en)}</span><i>${T.logo?`<img src="${esc(T.logo)}" alt="">`:""}</i></div>`;
 const pages=[];
 
 pages.push(`<section class="page cover" id="p-cover" data-nav="หน้าปก">
