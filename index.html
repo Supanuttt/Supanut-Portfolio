@@ -162,6 +162,7 @@ p{margin:0}
 .cv-top .cv-uni .uni{margin-top:0}
 .cv-logo{flex:none;width:24mm;height:24mm;border-radius:50%;background:#fff;padding:2mm;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
 .cv-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.cv-sun-logo{position:absolute;left:50%;top:50%;width:56%;height:56%;transform:translate(-50%,-50%);object-fit:contain;filter:grayscale(1) contrast(1.4);mix-blend-mode:screen;opacity:.35;pointer-events:none}
 @media screen and (max-width:859px){.cv-uni{margin-top:18px;gap:14px}.cv-logo{width:64px;height:64px;padding:5px}}
 .cv-photo{position:absolute;right:18mm;bottom:-40mm;width:62mm;height:78mm;border:2mm solid #fff;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
 .cv-sun{position:absolute;right:-30mm;top:-30mm;width:110mm;height:110mm;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
@@ -406,7 +407,7 @@ const head=(th,en)=>`<div class="ph"><h2>${esc(th)}</h2><span>${esc(en)}</span><
 const pages=[];
 
 pages.push(`<section class="page cover" id="p-cover" data-nav="หน้าปก">
- <div class="cv-top"><div class="cv-sun"></div><small>PORTFOLIO · ${esc(T.round)}</small><h1>Engineering<br>Portfolio</h1>
+ <div class="cv-top"><div class="cv-sun">${T.logo?`<img class="cv-sun-logo" src="${esc(T.logo)}" alt="">`:""}</div><small>PORTFOLIO · ${esc(T.round)}</small><h1>Engineering<br>Portfolio</h1>
   <div class="cv-uni">${T.logo?`<div class="cv-logo"><img src="${esc(T.logo)}" alt="ตรา${esc(T.university)}"></div>`:""}<div class="uni"><b>${esc(T.university)}</b>${esc(T.faculty)}<br>${esc(T.major)}</div></div>
   ${img(P.photo,'รูปถ่ายผู้สมัคร','cv-photo')}</div>
  <div class="cv-body"><h2>${esc(P.nameTH)}</h2><div class="en">${esc(P.nameEN)}</div><p>${esc(P.tagline)}</p></div>
