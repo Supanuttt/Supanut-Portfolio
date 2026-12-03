@@ -136,6 +136,9 @@ p{margin:0}
 .nav a[aria-current=true]{background:#262b33;color:#fff;box-shadow:inset 0 -2px 0 var(--c)}
 .acts{display:flex;gap:8px;align-items:center;flex:none}
 .bar button{min-height:44px;min-width:44px;padding:0 20px;border:0;border-radius:999px;background:var(--c);color:#fff;font:600 15px "IBM Plex Sans Thai",sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bar .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:#262b33;color:#fff;text-decoration:none;font:600 14.5px "IBM Plex Sans Thai",sans-serif;white-space:nowrap}
+.bar .back:hover{background:#323843}
+.in-more{display:inline-block;margin-top:3mm;color:var(--c);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
 .bar .menu-btn{display:none;align-items:center;gap:8px;background:#262b33;padding:0 16px}
 .menu-btn svg{width:20px;height:20px;flex:none}
 .bar button:focus-visible,.bar a:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -385,7 +388,8 @@ td.r,th.r{text-align:right;white-space:nowrap}
 @media screen and (min-width:360px){.print-short{display:none}}
 @media screen and (max-width:359px){.print-short{display:inline}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.nav,.menu-btn{display:none!important}.page{scroll-margin:0}}
+@media screen and (max-width:600px){.bar .back{padding:0 12px}.bar .back b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media print{.nav,.menu-btn,.back,.in-more{display:none!important}.page{scroll-margin:0}}
 </style>
 </head>
 <body>
@@ -393,6 +397,7 @@ td.r,th.r{text-align:right;white-space:nowrap}
  <a class="brand" href="#p-cover"><i></i><span id="info">Portfolio</span></a>
  <nav class="nav" id="nav" aria-label="สารบัญ"></nav>
  <div class="acts">
+  <a class="back" href="internship.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/></svg><b>รายงานฝึกงาน</b></a>
   <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><b>สารบัญ</b></button>
   <button type="button" id="print"><span class="print-full">บันทึกเป็น PDF</span><span class="print-short">PDF</span></button>
  </div>
@@ -438,7 +443,7 @@ D.internships.forEach((n,i)=>pages.push(`<section class="page" id="p-intern-${i+
  <div class="in-head"><div><h3>${esc(n.org)}</h3><div class="meta">${esc(n.dept)}</div></div>${img(n.cert,'ใบรับรองการฝึกงาน','in-cert')}</div>
  <div class="facts" style="margin-top:4mm"><div><small>ระยะเวลา</small>${esc(n.period)}</div><div><small>จำนวนชั่วโมง</small>${esc(n.hours)} ชั่วโมง</div><div><small>ตำแหน่ง</small>${esc(n.role)}</div><div><small>พี่เลี้ยง</small>${esc(n.mentor)}</div></div>
  <div class="in-imgs">${n.images.map((s,k)=>img(s,['ภาพขณะปฏิบัติงาน','ภาพหน้างาน','ภาพกับทีม'][k]||'ภาพ')).join('')}</div>
- <div class="pj-grid"><div><h4>งานที่ได้รับมอบหมาย</h4><ol>${n.tasks.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div><div><h4>สิ่งที่ได้เรียนรู้</h4><p>${esc(n.learned)}</p></div></div>
+ <div class="pj-grid"><div><h4>งานที่ได้รับมอบหมาย</h4><ol>${n.tasks.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div><div><h4>สิ่งที่ได้เรียนรู้</h4><p>${esc(n.learned)}</p><a class="in-more" href="internship.html">อ่านรายงานการฝึกงานฉบับเต็ม →</a></div></div>
 </section>`));
 
 pages.push(`<section class="page" id="p-comp" data-nav="การแข่งขัน">${head('การแข่งขันทางวิชาการ','Academic Competitions')}
