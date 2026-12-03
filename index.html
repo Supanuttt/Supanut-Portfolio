@@ -169,6 +169,11 @@ p{margin:0}
 .cv-sun-logo{position:absolute;left:50%;top:50%;width:56%;height:56%;transform:translate(-50%,-50%);object-fit:contain;filter:grayscale(1) contrast(1.4);mix-blend-mode:screen;opacity:.35;pointer-events:none}
 @media screen and (max-width:859px){.cv-uni{margin-top:18px;gap:14px}.cv-logo{width:64px;height:64px;padding:5px}}
 .cv-photo{position:absolute;right:18mm;bottom:-40mm;width:62mm;height:78mm;border:2mm solid #fff;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+/* รูปหน้าปก: ปรับโทนให้เข้ากับสีหลัก */
+.cv-photo.ok{border:2mm solid #fff;background-clip:padding-box;background-origin:padding-box;box-shadow:0 16px 34px -14px rgba(0,0,0,.55)}
+@media screen and (max-width:859px){.cv-photo.ok{border-width:6px}}
+.cv-photo.ok::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--c) 10%,#fff);mix-blend-mode:multiply;pointer-events:none}
+.cv-photo.ok::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 18%,transparent),transparent 30%,transparent 72%,color-mix(in srgb,var(--c) 38%,transparent));pointer-events:none}
 .cv-sun{position:absolute;right:-30mm;top:-30mm;width:110mm;height:110mm;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
 .cv-sun::after{content:"";position:absolute;inset:14mm;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
 .cv-body{padding:14mm 18mm 0;width:118mm}
